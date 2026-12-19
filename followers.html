@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Followers: Freedom Ridge servers that share datasets</title>
+  <meta name="description" content="A Freedom Ridge server can follow datasets on another one: keep patch embeddings and GPU work on your own hardware, share images that stay on your disk, and work on your own server while others follow.">
+  <link rel="canonical" href="https://freedomridge.dev/followers.html">
+  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://freedomridge.dev/followers.html">
+  <meta property="og:title" content="Freedom Ridge followers">
+  <meta property="og:description" content="Freedom Ridge servers that follow each other's datasets: the expensive parts on your own hardware, images where they are, one dataset for the team.">
+  <meta property="og:image" content="https://freedomridge.dev/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Freedom Ridge home">
+        <img src="assets/logo-256.png" alt="" width="36" height="36">
+        <span class="wordmark">
+          <span class="sr-only">Freedom Ridge</span>
+          <span class="sizer" aria-hidden="true">Freedom Ridge</span>
+          <span class="live" aria-hidden="true">F<span class="fold">reedom </span>Ridge</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 3.5h12v1.5H2zM2 7.25h12v1.5H2zM2 11h12v1.5H2z"/></svg>
+          Menu
+        </button>
+        <div class="menu" id="site-menu">
+          <ul>
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#teams" aria-current="true">Teams</a></li>
+            <li><a href="./#run">Run your own</a></li>
+            <li><a href="./#roadmap">Roadmap</a></li>
+            <li><a href="./#contact">Contact</a></li>
+          </ul>
+          <div class="menu-actions">
+            <a class="button small" href="https://github.com/freedomridge/freedomridge"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+            <a class="button primary small" href="https://freedomridge.app">Try the demo</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">Followers</p>
+      <h1 id="hero-title">Servers that follow each other.</h1>
+      <p class="lead">
+        A Freedom Ridge server can follow datasets on another one. It keeps its own copy of each,
+        updated every minute, and adds its own embeddings, fields and search indexes. So heavy work
+        such as patch embeddings can run on a machine with a GPU while the team keeps working on one
+        shared dataset.
+      </p>
+    </section>
+
+    <div class="wrap">
+      <div class="flow" role="figure" aria-labelledby="flow-caption">
+        <div class="node">
+          <p class="node-role">Primary</p>
+          <h2 class="node-title">The dataset&rsquo;s home</h2>
+          <ul>
+            <li>Samples, labels and metadata</li>
+            <li>Embeddings and their plots</li>
+            <li>Tags and shared views</li>
+          </ul>
+        </div>
+        <ul class="links-between">
+          <li><span class="arrow" aria-hidden="true">&rarr;</span> Every change, synced each minute</li>
+          <li><span class="arrow" aria-hidden="true">&rarr;</span> Images, when the follower can&rsquo;t read them <span class="opt">optional</span></li>
+          <li><span class="arrow" aria-hidden="true">&larr;</span> Tags and shared views made on the follower <span class="opt">optional</span></li>
+          <li><span class="arrow" aria-hidden="true">&harr;</span> Patch searches, run on the follower</li>
+        </ul>
+        <div class="node">
+          <p class="node-role">Follower</p>
+          <h2 class="node-title">A read-only copy, plus its own</h2>
+          <ul>
+            <li>Its own embeddings, such as patch embeddings</li>
+            <li>Its own fields: labels, predictions, tags</li>
+            <li>Its own search indexes</li>
+            <li>Its own views, concepts and access</li>
+          </ul>
+        </div>
+      </div>
+      <p class="credits" id="flow-caption">
+        What moves between a primary and one of its followers. The follower connects to the
+        primary, never the other way around.
+      </p>
+    </div>
+
+    <section class="wrap section" aria-labelledby="uses-title">
+      <h2 id="uses-title">Three ways to use it</h2>
+      <div class="uses">
+        <article>
+          <h3>Keep the expensive parts on your own hardware</h3>
+          <p>
+            Patch embeddings are 16 vectors per image at 4&times;4 and 64 at 8&times;8. Hosting
+            them, with their search indexes, is most of what makes a server expensive.
+          </p>
+          <p>
+            With a follower, the server your team signs in to stays small. A machine you own follows
+            its datasets, computes patch embeddings on its own GPU and keeps them with their
+            indexes. While that machine is online, a patch search made on the team server runs there
+            and the results come back to the team server, so the team can search every patch without
+            the team server storing any.
+          </p>
+        </article>
+        <article>
+          <h3>Share images that stay on your disk</h3>
+          <p>
+            A follower that can read the images itself, from the same bucket or disk, reads them
+            there. One that can&rsquo;t gets them from the primary: images, thumbnails, crops and
+            overlays, kept in the follower&rsquo;s cache. No storage credentials are shared.
+          </p>
+        </article>
+        <article>
+          <h3>Work on your own server, follow each other&rsquo;s</h3>
+          <p>
+            Curate a dataset on your own machine while a colleague follows it from theirs, and
+            follow their datasets in return. Each dataset has one home, where its samples and labels
+            are edited. Tags and shared views made on a follower can go back to that home, so both
+            people&rsquo;s work ends up in one place.
+          </p>
+        </article>
+      </div>
+      <figure class="shot-pair">
+        <img src="media/followers-patch-square.jpg" width="1600" height="1124" loading="lazy"
+             alt="A photo of a clock face open on the team server, split into an 8 by 8 grid, one square picked. The Patches menu reads 8x8 on desktop, next to a Search Similar Patches button.">
+        <img src="media/followers-patch-results.jpg" width="1600" height="1125" loading="lazy"
+             alt="The team server's grid after the search: eight photos of clocks, the matching square marked on each, under a filter reading Patch Search (8x8 R3C3) on desktop.">
+        <figcaption>
+          On the team server, which holds no patch embeddings, a square of a photo is picked at 8&times;8,
+          a size only the follower named <em>desktop</em> has. The search runs on desktop, and the matching
+          photos come back to the team server with the square marked in each. Photos from COCO val2017, each
+          under its creator&rsquo;s Creative Commons license.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" aria-labelledby="keeps-title">
+      <h2 id="keeps-title">What a follower keeps</h2>
+      <div class="keeps">
+        <div>
+          <h3>From the primary, read-only</h3>
+          <ul>
+            <li>Samples, with their metadata, labels and location</li>
+            <li>The dataset&rsquo;s fields and settings</li>
+            <li>Duplicate hashes</li>
+            <li>Every embedding field the primary has, and its plots</li>
+            <li>Shared views</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Its own</h3>
+          <ul>
+            <li>Embedding fields only it has, and their plots</li>
+            <li>Fields of its own on the copy&rsquo;s samples, such as its own labels, predictions and tags, named <code>@local.name</code>. Unlike ordinary tags, these are never sent to the primary.</li>
+            <li>Search indexes and statistics</li>
+            <li>Concepts</li>
+            <li>Who can see the copy</li>
+            <li>Views made there</li>
+          </ul>
+        </div>
+      </div>
+      <p class="intro">
+        Sample ids differ between servers. Saved views are translated, so a view selects the same
+        samples on both, and an area drawn on the map or the embeddings plot selects the same samples.
+      </p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="setup-title">
+      <h2 id="setup-title">Setting it up</h2>
+      <ol class="steps">
+        <li>
+          <h3>On the primary</h3>
+          <p>
+            An admin opens <strong>Settings &rarr; Followers</strong>, adds a follower and chooses
+            the datasets it follows. For each one: whether tags and views made on the follower are
+            sent back, and whether to serve it images. A follower token is shown once.
+          </p>
+          <img class="step-shot" src="media/followers-team.jpg" width="1200" height="614" loading="lazy"
+               alt="Settings, Followers on the team server: a follower named desktop, last checked in a moment ago, following coco-val2017 with tags and views both ways, and holding 8×8 CLIP patch embeddings.">
+        </li>
+        <li>
+          <h3>On the follower</h3>
+          <p>
+            An admin opens <strong>Settings &rarr; Primaries</strong> and adds the primary&rsquo;s
+            address with that token. The copy starts within a minute, then follows every change.
+          </p>
+          <img class="step-shot" src="media/followers-desktop.jpg" width="1200" height="559" loading="lazy"
+               alt="Settings, Primaries on the follower: the team server's address, following as desktop, and coco-val2017 marked Following with 16,797 samples.">
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section" aria-labelledby="know-title">
+      <h2 id="know-title">Good to know</h2>
+      <ul class="facts">
+        <li>The follower connects to the primary, so the primary needs an address the follower can reach: a public server, or a private network such as Tailscale.</li>
+        <li>Samples, labels and metadata are edited only on the primary. Tags and views sent back from a follower are written on the primary, marked with who made them on the follower.</li>
+        <li>Follows don&rsquo;t chain: a copy can&rsquo;t be followed in turn. Follow the dataset&rsquo;s home instead.</li>
+        <li>When the primary stops sharing a dataset, the follower keeps its copy, marked <em>no longer following</em>, to keep or delete.</li>
+        <li>If syncing starts again, because the dataset is shared again or the primary was restored from a backup, the follower reuses the copy it already has and keeps what it added. After a restore, it first compares the two and asks an admin on its Primaries page how to go on.</li>
+      </ul>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/freedomridge/freedomridge/blob/main/docs/FOLLOWERS.md">Read the followers docs</a>
+        <a class="button" href="./#work-with-me">Get help setting it up</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Freedom Ridge &middot; MIT License</p>
+      <nav aria-label="Footer">
+        <a href="https://freedomridge.app">Demo</a>
+        <a href="https://github.com/freedomridge/freedomridge">GitHub</a>
+        <a href="mailto:richard@freedomridge.dev">richard@freedomridge.dev</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

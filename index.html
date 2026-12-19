@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freedom Ridge: see all of your computer vision data</title>
+  <meta name="description" content="Freedom Ridge is a self-hosted, open-source tool for a team to explore and curate computer vision datasets together, at millions of samples, with no sampling and no truncation.">
+  <link rel="canonical" href="https://freedomridge.dev/">
+  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freedomridge.dev/">
+  <meta property="og:title" content="Freedom Ridge">
+  <meta property="og:description" content="Explore and curate computer vision datasets at millions of samples. Self-hosted and open source. Try the live demo.">
+  <meta property="og:image" content="https://freedomridge.dev/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Freedom Ridge home">
+        <img src="assets/logo-256.png" alt="" width="36" height="36">
+        <span class="wordmark">
+          <span class="sr-only">Freedom Ridge</span>
+          <span class="sizer" aria-hidden="true">Freedom Ridge</span>
+          <span class="live" aria-hidden="true">F<span class="fold">reedom </span>Ridge</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 3.5h12v1.5H2zM2 7.25h12v1.5H2zM2 11h12v1.5H2z"/></svg>
+          Menu
+        </button>
+        <div class="menu" id="site-menu">
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#teams">Teams</a></li>
+            <li><a href="#run">Run your own</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="menu-actions">
+            <a class="button small" href="https://github.com/freedomridge/freedomridge"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+            <a class="button primary small" href="https://freedomridge.app">Try the demo</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">See all of your data.</h1>
+      <p class="lead">
+        Freedom Ridge is a self-hosted tool for exploring and curating computer vision datasets,
+        made for a team to share. Filters, search, embeddings and maps work across millions of
+        samples, and every result is complete: nothing is sampled or capped to keep it fast.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://freedomridge.app">Try the live demo</a>
+        <a class="button" href="https://github.com/freedomridge/freedomridge">View on GitHub</a>
+      </div>
+      <p class="note">In the demo, choose <strong>Try as Guest</strong>. Nothing to install, no sign-up.</p>
+    </section>
+
+    <div class="shot wrap">
+      <div class="shot-frame clip-frame">
+        <video class="clip" src="media/overview.mp4" poster="media/overview.jpg" width="1920" height="1080"
+          muted loop playsinline preload="metadata"
+          aria-label="The demo's Open Images dataset, with labeled boxes on every photo. Ticking a photo of a dog in the grid lights up its point in the embeddings plot. Zoomed in there, a lasso around the points near it fills the grid with those 1,536 photos. Scrolling through them shows dog after dog, and one of them opens in the sample view."></video>
+      </div>
+    </div>
+
+    <div class="chapter" id="features">
+    <section class="wrap section" aria-labelledby="tour-title">
+      <p class="eyebrow chapter-label">Features</p>
+      <h2 id="tour-title">Things to try in the demo</h2>
+      <p class="intro">
+        The demo holds four public datasets: COCO, Open Images, iNaturalist and KITTI. Each example
+        below names the one to open.
+      </p>
+      <div class="tour">
+        <article class="stop">
+          <div class="stop-text">
+            <p class="dataset">iNaturalist 2021</p>
+            <h3>Map</h3>
+            <p>
+              See where every photo was taken. Draw an area on the map and the grid narrows to the
+              photos taken inside it. Tick a photo in the grid and the map flies to where it was taken.
+            </p>
+            <p>
+              Zoom in and each photo is its own point. Zoomed out, crowded areas gather into bubbles
+              of at least 100 photos. No photo is left off the map to make it faster.
+            </p>
+          </div>
+          <div class="clip-frame">
+            <video class="clip" src="media/map.mp4" poster="media/map.jpg" width="1280" height="800"
+              muted loop playsinline preload="none"
+              aria-label="Drawing an area around Spain and Portugal on the iNaturalist map. The map zooms to the 1,008 photos taken there and the grid shows them. Ticking a photo of a fungus flies the map to where it was taken, in Park Güell in Barcelona."></video>
+          </div>
+        </article>
+
+        <article class="stop">
+          <div class="stop-text">
+            <p class="dataset">COCO</p>
+            <h3>Embeddings</h3>
+            <p>
+              Every image is placed by how it looks, so similar images sit together. Color the plot
+              by label, then draw around a cluster and the grid shows what is in it.
+            </p>
+          </div>
+          <div class="clip-frame">
+            <video class="clip" src="media/embeddings.mp4" poster="media/embeddings.jpg" width="1280" height="800"
+              muted loop playsinline preload="none"
+              aria-label="The COCO embeddings plot, colored by category. Drawing around the animal clusters selects 396 images, and the grid fills with bears, zebras, sheep and horses."></video>
+          </div>
+        </article>
+
+        <article class="stop">
+          <div class="stop-text">
+            <p class="dataset">Open Images</p>
+            <h3>Similarity search</h3>
+            <p>
+              Choose <strong>Find similar</strong> and describe what you are looking for, such as
+              &ldquo;hot air balloons&rdquo;. Or upload a photo of your own, or open an image and find
+              more like it.
+            </p>
+            <p>An uploaded photo is used only for the search. It is not saved.</p>
+          </div>
+          <div class="clip-frame">
+            <video class="clip" src="media/search.mp4" poster="media/search.jpg" width="1280" height="800"
+              muted loop playsinline preload="none"
+              aria-label="Choosing Find similar and typing hot air balloons fills the Open Images grid with balloons. Uploading a photo of puffins from this computer then brings up puffins and penguins."></video>
+          </div>
+        </article>
+
+        <article class="stop">
+          <div class="stop-text">
+            <p class="dataset">COCO or Open Images</p>
+            <h3>Patch search</h3>
+            <p>
+              Search by part of an image. Open a photo, split it into a 4&times;4 grid and click the
+              square with what you are after. You get other images where it appears anywhere in the
+              frame, with the matching square highlighted, so small things that whole-image search
+              misses still turn up.
+            </p>
+            <p class="fineprint">
+              The demo has 4&times;4 patches only. Finer 8&times;8 patches mean 64 per image: four
+              times as many to compute, and to compare on every search, which is more than a small
+              server without a GPU should take on. You can use them on your own install.
+            </p>
+          </div>
+          <div class="clip-frame">
+            <video class="clip" src="media/patches.mp4" poster="media/patches.jpg" width="1280" height="800"
+              muted loop playsinline preload="none"
+              aria-label="A clock tower photo from Open Images, split into a 4 by 4 grid. Clicking the square with the clock faces and searching finds the tops of other towers, each with its matching square highlighted."></video>
+          </div>
+        </article>
+
+        <article class="stop">
+          <div class="stop-text">
+            <p class="dataset">COCO</p>
+            <h3>Objects and segmentation</h3>
+            <p>
+              Every labeled object is also a tile of its own in the objects grid, so you can search
+              objects as well as whole photos. Tick one, say a dog, and Find Similar finds more dogs across the dataset,
+              even in photos that are about something else.
+            </p>
+            <p>
+              Switch back to images to see the photos they came from, and turn on the outlines:
+              every object is traced in its class&rsquo;s color. Hover an outline to see its label.
+            </p>
+          </div>
+          <div class="clip-frame">
+            <video class="clip" src="media/objects.mp4" poster="media/objects.jpg" width="1280" height="800"
+              muted loop playsinline preload="none"
+              aria-label="The COCO objects grid, one tile per labeled object. Ticking a dog and choosing Find Similar brings up 25 similar objects, mostly dogs. Switching to images shows the 18 photos they come from; turning on the outlines traces every dog, horse and person. One photo opens in the sample view, and hovering shows the labels dog and horse."></video>
+          </div>
+        </article>
+      </div>
+      <p class="credits">
+        Each clip was recorded as a guest on the live demo. The Open Images, COCO and iNaturalist
+        photos in them are each under their creator&rsquo;s own Creative Commons license, and the
+        demo shows every photo&rsquo;s author and license. The puffin
+        photo uploaded in the search clip is by Melissa McMasters, under
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      </p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="also-title">
+      <h2 id="also-title">Filters, duplicates, an SDK and an AI assistant</h2>
+      <ul class="features pairs">
+        <li>
+          <h3>Server-side filters</h3>
+          <p>Filter by metadata, time, labels or any custom field, and by place: an area drawn on the map, or a country, state or province by name. Filters run in the database, not the browser.</p>
+        </li>
+        <li>
+          <h3>Duplicates</h3>
+          <p>Perceptual hashes find near-duplicate images. Collapse each group to one image so repeats don&rsquo;t skew what you see.</p>
+        </li>
+        <li>
+          <h3>Python SDK</h3>
+          <p>The <code>fridge</code> package ingests, queries, tags, embeds and versions datasets from your own scripts.</p>
+        </li>
+        <li>
+          <h3>AI assistant</h3>
+          <p>Connect Claude Code or another MCP client to your server and ask about your datasets in plain words. It reads as the person asking, sees only what they can open, and changes nothing.</p>
+        </li>
+      </ul>
+    </section>
+    </div>
+
+    <div class="chapter" id="teams">
+    <section class="wrap section" aria-labelledby="team-title">
+      <p class="eyebrow chapter-label">Teams</p>
+      <h2 id="team-title">Made for a team, not one laptop</h2>
+      <p class="intro">
+        Many dataset tools are built for one person: the data loads on your machine, and showing a
+        colleague what you found means screenshots and lists of file names. Freedom Ridge is one
+        server your whole team signs in to. Everyone works on the same datasets, so a tag one
+        person adds is there for everyone else.
+      </p>
+      <ul class="features">
+        <li>
+          <h3>Shared views</h3>
+          <p>Save a search, a set of filters or a selection as a view, then share it with chosen people or with the whole team.</p>
+        </li>
+        <li>
+          <h3>Links to what you see</h3>
+          <p><strong>Copy link</strong> gives a link to your current filters, a saved view or one image. A colleague with access opens exactly what you&rsquo;re looking at.</p>
+        </li>
+        <li>
+          <h3>Version history</h3>
+          <p>Save a version of a dataset at any point. Each records the dataset as it was, who saved it, and its shared views. Anyone who can edit the dataset can restore one, after seeing what the restore would change.</p>
+        </li>
+        <li>
+          <h3>Work runs on the server</h3>
+          <p>Rebuilding an embeddings plot, building a search index or importing a big dataset runs as a job on the server. Everyone with access to the dataset sees what&rsquo;s running and what&rsquo;s waiting.</p>
+        </li>
+        <li>
+          <h3>Groups and access levels</h3>
+          <p>Put people in groups, then share each dataset with a person or a group at the level they need: view, tag, edit or manage. Several teams can share one server.</p>
+        </li>
+        <li>
+          <h3>Private until shared</h3>
+          <p>A new dataset is private. Share it with the people who need it, or open it to everyone.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap section" aria-labelledby="followers-title">
+      <h2 id="followers-title">Servers that follow each other</h2>
+      <p class="intro">
+        One Freedom Ridge server can follow datasets on another. The follower keeps its own copy of
+        each, updated every minute, and adds its own embeddings, fields and search indexes. Tags and
+        shared views made on the follower can go back to the dataset&rsquo;s home.
+      </p>
+      <ul class="features">
+        <li>
+          <h3>Expensive parts on your own hardware</h3>
+          <p>The server your team signs in to stays small. A machine you own follows its datasets, computes patch embeddings on its own GPU and keeps them with their search indexes. While it&rsquo;s online, patch searches made on the team server run there.</p>
+        </li>
+        <li>
+          <h3>Images stay on your disk</h3>
+          <p>A dataset whose images live on your own disk can still be shared. Your server sends them to its followers, with no storage credentials shared.</p>
+        </li>
+        <li>
+          <h3>Follow each other</h3>
+          <p>Curate on your own server while a colleague follows from theirs, and follow their datasets in return.</p>
+        </li>
+      </ul>
+      <figure class="shot-pair">
+        <img src="media/followers-team.jpg" width="1200" height="614" loading="lazy"
+             alt="Settings, Followers on the team server: a follower named desktop, following coco-val2017 with tags and views both ways, and holding 8×8 CLIP patch embeddings.">
+        <img src="media/followers-patch-results.jpg" width="1600" height="1125" loading="lazy"
+             alt="The team server's grid after a patch search: eight photos of clocks, the matching square marked on each, under a filter reading Patch Search (8x8 R3C3) on desktop.">
+        <figcaption>
+          The team server&rsquo;s Settings &rarr; Followers, with a follower named <em>desktop</em> that holds
+          8&times;8 patch embeddings, and a patch search made on the team server, which holds none, run on
+          desktop. Photos from COCO val2017, each under its creator&rsquo;s Creative Commons license.
+        </figcaption>
+      </figure>
+      <p class="more"><a href="followers.html">How followers work &rarr;</a></p>
+    </section>
+    </div>
+
+    <div class="chapter" id="run">
+    <section class="wrap section split" aria-labelledby="run-title">
+      <p class="eyebrow chapter-label">Run your own</p>
+      <div>
+        <h2 id="run-title">Open source, on your own servers</h2>
+        <p>
+          Freedom Ridge is open source under the MIT license. It runs on your own hardware or in
+          your own cloud account, with PostgreSQL and Docker.
+        </p>
+        <ul class="links">
+          <li><a href="https://github.com/freedomridge/freedomridge/blob/main/docs/QUICK_START.md">Quick Start</a>: try it on your machine</li>
+          <li><a href="https://github.com/freedomridge/freedomridge/blob/main/docs/DEPLOY_TO_AWS.md">Deploy to AWS</a>: one server, set up with Terraform</li>
+          <li><a href="https://github.com/freedomridge/freedomridge/blob/main/docs/SDK.md">Python SDK</a>: the full reference</li>
+        </ul>
+      </div>
+      <pre class="code" aria-label="Run it on this machine"><code><span class="comment"># needs Docker and Node.js 18 or newer</span>
+<span class="prompt">$</span> npx freedomridge
+<span class="comment"># then open http://localhost:3000</span></code></pre>
+    </section>
+
+    <section class="wrap section" aria-labelledby="next-title">
+      <h2 id="next-title">How it fits with your other tools</h2>
+      <p class="intro">
+        Many computer vision platforms try to do everything in one place: browsing, labeling,
+        training and model analysis. Freedom Ridge explores and curates data. It doesn&rsquo;t label
+        data, train models or analyze them.
+      </p>
+      <p class="intro">
+        I think those jobs fit best as separate tools that share one thing: the dataset. A labeling
+        tool or a model-explainability tool can connect to the same database and keep its own working
+        data, such as a labeling queue or a model&rsquo;s attribution maps, to itself. If you&rsquo;d
+        like to build a tool like that together, <a href="#work-with-me">get in touch</a>.
+      </p>
+    </section>
+    </div>
+
+    <div class="chapter" id="roadmap">
+    <section class="wrap section" aria-labelledby="roadmap-title">
+      <p class="eyebrow chapter-label">Roadmap</p>
+      <h2 id="roadmap-title">What&rsquo;s next</h2>
+      <p class="intro">
+        Planning happens in the open, as issues on GitHub. Some of what&rsquo;s planned:
+      </p>
+      <ul class="features">
+        <li>
+          <h3>Labels first in the sample view</h3>
+          <p>Tags, annotations and overlays together at the top of the sample view, instead of mixed in with the rest of the metadata.</p>
+          <p class="issue"><a href="https://github.com/freedomridge/freedomridge/issues/4">Issue #4</a></p>
+        </li>
+        <li>
+          <h3>Search from an object in the photo</h3>
+          <p>Click an object&rsquo;s box in the sample view to find objects like it, the way patch search works for squares of the image. Today you start from the objects grid.</p>
+          <p class="issue"><a href="https://github.com/freedomridge/freedomridge/issues/8">Issue #8</a></p>
+        </li>
+        <li>
+          <h3>The assistant inside the app</h3>
+          <p>Ask about your data from a chat inside Freedom Ridge, with your own model key. Today the assistant answers through an AI client you connect to your server.</p>
+          <p class="issue"><a href="https://github.com/freedomridge/freedomridge/issues/11">Issue #11</a></p>
+        </li>
+      </ul>
+      <p class="more">
+        Need something that isn&rsquo;t there?
+        <a href="https://github.com/freedomridge/freedomridge/issues/new">Open an issue</a> saying what
+        you&rsquo;re trying to do, or add a thumbs-up to one that&rsquo;s already open. If your team needs
+        it soon, I can <a href="#work-with-me">build it with you</a>.
+        <a href="https://github.com/freedomridge/freedomridge/issues">All open issues &rarr;</a>
+      </p>
+    </section>
+    </div>
+
+    <div class="chapter" id="contact">
+    <section class="wrap section" id="work-with-me" aria-labelledby="work-title">
+      <p class="eyebrow chapter-label">Contact</p>
+      <h2 id="work-title">Work with me</h2>
+      <p class="intro">
+        I&rsquo;m Richard, the developer of Freedom Ridge. I built it because I needed to see every
+        image in a dataset of millions, and the tools I tried were too slow at that size or made
+        compromises to keep up. I&rsquo;d like to keep building Freedom Ridge, and tools that work
+        with it, in the open, paid for by the companies that use them. If your team
+        needs help running Freedom Ridge, or a feature it doesn&rsquo;t have yet, get in touch.
+      </p>
+      <ul class="offers">
+        <li>
+          <h3>Deployment and support</h3>
+          <p>Get Freedom Ridge running on your own servers or cloud account, with your data loaded and connected to your training pipelines. Then ongoing help with upgrades, scaling, and anything that breaks.</p>
+        </li>
+        <li>
+          <h3>Features and improvements</h3>
+          <p>Paid work on Freedom Ridge itself: the features, panels and integrations your team needs, built into the open-source project so they stay maintained.</p>
+        </li>
+      </ul>
+      <div class="contact">
+        <a class="button primary" href="mailto:richard@freedomridge.dev?subject=Freedom%20Ridge">Email richard@freedomridge.dev</a>
+        <p class="note">
+          Bug reports and questions about the open-source project are welcome on
+          <a href="https://github.com/freedomridge/freedomridge/issues">GitHub Issues</a>.
+        </p>
+      </div>
+    </section>
+
+    <aside class="wrap section name" aria-labelledby="name-title">
+      <h2 id="name-title">Why &ldquo;Freedom Ridge&rdquo;?</h2>
+      <p>
+        Freedom Ridge is a hilltop in Nevada. It was the closest public ground with a clear view of
+        Area 51 until 1995, when the land was handed to the US Air Force and closed. This tool takes
+        its name from it, and has one rule: you get to see all of your data.
+      </p>
+    </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Freedom Ridge &middot; MIT License</p>
+      <nav aria-label="Footer">
+        <a href="https://freedomridge.app">Demo</a>
+        <a href="https://github.com/freedomridge/freedomridge">GitHub</a>
+        <a href="mailto:richard@freedomridge.dev">richard@freedomridge.dev</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script>
+    // Clips play while they are on screen, each with its own pause button. With reduced motion
+    // they don't start on their own: the browser's controls are there to play one.
+    (() => {
+      const clips = document.querySelectorAll('video.clip');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        clips.forEach((clip) => { clip.controls = true; });
+        return;
+      }
+      const icons = {
+        pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>',
+        play: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>',
+      };
+      const paused = new Set();
+      const show = (button, playing) => {
+        button.innerHTML = playing ? icons.pause : icons.play;
+        button.setAttribute('aria-label', playing ? 'Pause clip' : 'Play clip');
+      };
+      const seen = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting && !paused.has(target)) target.play().catch(() => {});
+          else target.pause();
+        }
+      }, { threshold: 0.35 });
+      clips.forEach((clip) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'clip-toggle';
+        show(button, true);
+        button.addEventListener('click', () => {
+          if (paused.has(clip)) { paused.delete(clip); clip.play().catch(() => {}); } else { paused.add(clip); clip.pause(); }
+        });
+        clip.addEventListener('play', () => show(button, true));
+        clip.addEventListener('pause', () => show(button, false));
+        clip.after(button);
+        seen.observe(clip);
+      });
+    })();
+  </script>
+</body>
+</html>

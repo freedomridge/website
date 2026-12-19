@@ -1,0 +1,738 @@
+/* Freedom Ridge landing page. Dark only on purpose: it matches the app and the neon fridge. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ground: #09090b;      /* the app's background (zinc 950) */
+  --surface: #111114;
+  --line: #27272a;        /* zinc 800 */
+  --text: #fafafa;
+  --muted: #a1a1aa;       /* zinc 400 */
+  --dim: #64748b;         /* the wordmark's dimmed "reedom" (slate 500) */
+  --frost: #cffafe;       /* the wordmark at rest (cyan 100) */
+  --cyan: #22d3ee;        /* the light inside the fridge (cyan 400) */
+  --violet: #a78bfa;      /* the fridge's frame (violet 400) */
+  --glow: rgb(34 211 238 / 0.35);
+
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
+
+  --gutter: 16px;
+  --max: 1088px;
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(60rem 28rem at 70% -6rem, rgb(34 211 238 / 0.10), transparent 70%),
+    radial-gradient(40rem 22rem at 10% 2rem, rgb(167 139 250 / 0.08), transparent 70%),
+    var(--ground);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--cyan); text-underline-offset: 0.2em; }
+a:hover { color: var(--frost); }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -3rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--cyan);
+  color: var(--ground);
+  border-radius: 6px;
+  z-index: 30;
+}
+.skip:focus { top: 0.75rem; color: var(--ground); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header and wordmark */
+
+/* The header stays at the top while the page scrolls, with the page's chapters in it. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: rgb(9 9 11 / 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+}
+.brand img { border-radius: 8px; }
+
+.wordmark {
+  display: inline-grid;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.wordmark .sizer,
+.wordmark .live { grid-area: 1 / 1; white-space: pre; }
+.wordmark .sizer { visibility: hidden; }
+.wordmark .live {
+  color: var(--frost);
+  transition: color 0.5s ease-in-out, text-shadow 0.5s ease-in-out;
+}
+.wordmark .fold {
+  display: inline-block;
+  max-width: 6em;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: var(--dim);
+  transition: max-width 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+/* F + RIDGE: on hover "reedom" folds away and the light comes on, as in the app. */
+.brand:hover .live,
+.brand:focus-visible .live {
+  color: var(--cyan);
+  text-shadow: 0 0 0.25em rgb(34 211 238 / 0.75), 0 0 0.7em rgb(34 211 238 / 0.45);
+}
+.brand:hover .fold,
+.brand:focus-visible .fold { max-width: 0; opacity: 0; }
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+.menu a:not(.button),
+.site-footer nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+.menu a:not(.button):hover,
+.site-footer nav a:hover { color: var(--text); }
+/* The chapter you're reading (on the followers page, the one it belongs to). */
+.menu ul a[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.55em;
+}
+/* Links that leave the page are buttons, set apart from the chapters by a line. */
+.menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line);
+}
+.button.small {
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.9375rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.menu-toggle:hover { border-color: var(--muted); }
+
+/* Narrower than the whole header: the chapters fold into a menu that opens under it. Without scripts there is no
+   button, and the links wrap under the wordmark instead. */
+@media (max-width: 1023px) {
+  .js .menu-toggle { display: inline-flex; }
+  .js .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.5rem var(--gutter) 1.25rem;
+    background: var(--ground);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .js .menu.open { display: flex; }
+  .js .menu ul { flex-direction: column; gap: 0; }
+  .js .menu ul a { display: block; padding: 0.625rem 0; font-size: 1rem; }
+  .js .menu-actions {
+    justify-content: space-between;
+    padding: 0.75rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  html:not(.js) .header-row { flex-wrap: wrap; padding-block: 0.75rem; }
+  html:not(.js) .menu,
+  html:not(.js) .menu ul { flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+/* On phones the wordmark stays folded to FRIDGE. */
+@media (max-width: 479px) {
+  .wordmark .sizer { display: none; }
+  .wordmark .fold { max-width: 0; opacity: 0; }
+}
+
+/* A link to a chapter lands its label just below the header, whatever the section's top padding at this width. */
+.chapter,
+section[id] { scroll-margin-top: calc(96px - clamp(3rem, 2rem + 4vw, 5rem)); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Chapters: the page's five parts, each opened by its name, the one in the header, and a rule across. */
+.chapter + .chapter { margin-top: clamp(1rem, 0.5rem + 2vw, 2rem); }
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: none;
+  margin-bottom: 1rem;
+}
+.chapter-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(167 139 250 / 0.45), var(--line) 40%, transparent);
+}
+.section p.chapter-label { max-width: none; color: var(--violet); }
+.split > .chapter-label { grid-column: 1 / -1; margin-bottom: -0.5rem; }
+
+/* Hero */
+
+.hero { padding-block: clamp(3rem, 2rem + 5vw, 6rem) 2.5rem; }
+
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+h1 {
+  font-size: var(--step-4);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 1.5rem 0 0;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 550;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.button:hover { color: var(--text); border-color: var(--muted); }
+.button.primary {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--ground);
+}
+.button.primary:hover {
+  color: var(--ground);
+  box-shadow: 0 0 0 1px var(--cyan), 0 0 1.5rem var(--glow);
+}
+
+.note {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.note strong { color: var(--text); font-weight: 550; }
+
+/* Screenshot: the one bright moment, light spilling out of an open fridge. */
+
+.shot { margin-block: 0 1rem; }
+.shot-frame {
+  border: 1px solid rgb(167 139 250 / 0.45);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(34 211 238 / 0.08),
+    0 1.5rem 4rem -1rem rgb(34 211 238 / 0.22),
+    0 0 6rem -2rem rgb(167 139 250 / 0.35);
+}
+
+/* Clips: short looping recordings of the demo, with a pause button added by the page's script. */
+.clip-frame { position: relative; }
+.stop .clip-frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
+}
+.shot-frame .clip { aspect-ratio: 16 / 9; }
+.clip-toggle {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0.625rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgb(250 250 250 / 0.18);
+  border-radius: 999px;
+  background: rgb(9 9 11 / 0.72);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.clip-frame:hover .clip-toggle,
+.clip-toggle:focus-visible { opacity: 1; border-color: var(--cyan); }
+
+.credits {
+  max-width: 72ch;
+  margin: 2.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--dim);
+}
+.credits a { color: var(--muted); }
+
+/* Feature tour: text beside its clip, alternating sides on wide screens. */
+.tour {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+  margin-top: 2.5rem;
+}
+.stop {
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: center;
+}
+@media (min-width: 880px) {
+  .stop { grid-template-columns: 1fr 1.25fr; }
+  .stop:nth-child(even) .stop-text { order: 2; }
+}
+.stop-text h3 { margin-top: 0.375rem; font-size: var(--step-2); }
+.stop-text p { margin: 0.75rem 0 0; color: var(--muted); }
+.stop-text strong { color: var(--text); font-weight: 550; }
+.stop-text .dataset {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+.stop-text .fineprint {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+/* Sections */
+
+.section { padding-block: clamp(3rem, 2rem + 4vw, 5rem) 0; }
+
+h2 {
+  font-size: var(--step-3);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.section p { max-width: 65ch; }
+
+.features,
+.offers {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.features li,
+.offers li {
+  padding: 1.25rem 1.25rem 1.375rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.features p,
+.offers p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.features .issue { margin-top: 0.75rem; font-size: 0.875rem; }
+/* Four cards: two by two on a wide screen, not three and one. */
+@media (min-width: 720px) {
+  .features.pairs { grid-template-columns: repeat(2, 1fr); }
+}
+
+code, pre { font-family: var(--mono); }
+p code {
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--frost);
+}
+
+.split {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: center;
+}
+@media (min-width: 880px) {
+  .split { grid-template-columns: 1fr 1.1fr; }
+}
+.split p { color: var(--muted); }
+
+.links {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+.links a { font-weight: 550; }
+
+.code {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+.code .prompt { color: var(--violet); user-select: none; }
+.code .comment { color: var(--dim); }
+
+.intro { margin: 1rem 0 0; color: var(--muted); }
+
+.contact { margin-top: 1.75rem; }
+.contact .button { overflow-wrap: anywhere; text-align: center; }
+
+.name p { margin: 0.75rem 0 0; color: var(--muted); }
+
+.more { margin: 1.5rem 0 0; }
+.more a { font-weight: 550; }
+
+/* Followers page */
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.flow {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+@media (min-width: 880px) {
+  .flow { grid-template-columns: 1fr minmax(0, 1.05fr) 1fr; gap: 1.5rem; }
+}
+.node {
+  padding: 1.25rem 1.25rem 1.375rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.node:first-child { border-color: rgb(34 211 238 / 0.45); box-shadow: 0 0 2rem rgb(34 211 238 / 0.08); }
+.node:last-child { border-color: rgb(167 139 250 / 0.45); }
+.node-role {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.node:last-child .node-role { color: var(--violet); }
+.node-title { margin-top: 0.375rem; font-size: var(--step-1); line-height: 1.3; }
+.node ul,
+.keeps ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.375rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.node li,
+.keeps li { padding-left: 1rem; position: relative; }
+.node li::before,
+.keeps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.links-between {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.links-between li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.arrow {
+  display: inline-block;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+/* Stacked on a phone, the primary sits above the follower: the arrows turn to point down and up. */
+@media (max-width: 879px) {
+  .arrow { transform: rotate(90deg); }
+}
+.opt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.uses {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+}
+.uses article,
+.keeps > div,
+.steps li {
+  padding: 1.25rem 1.25rem 1.375rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.uses p,
+.steps p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.steps strong { color: var(--text); font-weight: 550; }
+
+.keeps {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.steps {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  counter-reset: step;
+}
+.steps li { counter-increment: step; }
+.steps h3::before {
+  content: counter(step);
+  margin-right: 0.625rem;
+  font-family: var(--mono);
+  color: var(--cyan);
+}
+
+.facts {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 70ch;
+  color: var(--muted);
+}
+.facts li::marker { color: var(--cyan); }
+
+/* Footer */
+
+.site-footer {
+  margin-top: clamp(4rem, 3rem + 4vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.footer-row p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { transition: none !important; }
+}
+
+/* Followers page: screenshots of the feature, under its steps and beside its first use. */
+.step-shot,
+.shot-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.step-shot { margin-top: 1rem; }
+.shot-pair {
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
+.shot-pair figcaption {
+  grid-column: 1 / -1;
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

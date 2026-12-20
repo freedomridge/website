@@ -28,9 +28,10 @@ Then open http://localhost:8080.
 Six short looping clips: one overview (Open Images: a photo ticked in the grid lights up in the
 embeddings plot, a lasso there fills the grid, a scroll runs through the results, and one opens in the
 sample view) and one per feature (iNaturalist map, COCO embeddings, Open Images similarity search, Open
-Images patch search, COCO object search and outlines). The overview was recorded on 2026-12-18 (version
-3.2.0), the others on 2026-11-12 (version 2.11.0), each as a guest on https://freedomridge.app, so they
-show what a visitor gets, at the demo's real speed, with only the public demo datasets on screen.
+Images patch search, COCO object search and outlines). The overview was recorded on 2026-12-18 and the
+COCO object search on 2026-12-19 (version 3.2.0), the others on 2026-11-12 (version 2.11.0), each as a
+guest on https://freedomridge.app, so they show what a visitor gets, at the demo's real speed, with only
+the public demo datasets on screen.
 
 A clip plays only while it is on screen, and each has a pause button. With reduced motion
 turned on, none starts by itself and each shows the browser's controls instead.
